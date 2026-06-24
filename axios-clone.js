@@ -1,67 +1,33 @@
-// Clon de la web api fetch con los interceptores de axios
+// Clon de la web api fetch 
 
-const miFetch = (() => {
-  const requestInterceptors = []
-  const responseInterceptors = []
-
-  async function request(url, opciones = {}) {
-    let config = {
-      url,
-      method: 'GET',
-      headers: {},
-      body: null,
-      ...opciones,
-    }
-
-    for(const interceptor of requestInterceptors) {
-      config = (await interceptor(config)) || config
-    }
-
+function miFetch(url, opciones = {}) {
     return new Promise((resolve, reject) => {
-      const xhr = new XMLHttpRequest()
+        const xhr = new XMLHttpRequest()
 
-      xhr.open(config.method, config.url)
+        xhr.open(opciones.method || 'GET', url)
 
-      for(const key in config.headers) {
-        xhr.setRequestHeader(key, config.headers[key])
-      }
-
-      xhr.onload = async () => {
-        let respuesta = {
-          ok: xhr.status >= 200 && xhr.status < 300,
-          status: xhr.status,
-          statusText: xhr.statusText,
-          text: () => Promise.resolve(xhr.responseText),
-          json: () => Promise.resolve(JSON.parse(xhr.responseText)),
+        if(opciones.headers) {
+            for(const key in opciones.headers) {
+                xhr.setRequestHeader(key, opciones.headers[key])
+            }
         }
 
-        for(const interceptor of responseInterceptors) {
-          respuesta = (await interceptor(respuesta)) || respuesta
+        xhr.onload = () => {
+            const respuesta = {
+                ok: xhr.status >= 200 && xhr.status < 300,
+                status: xhr.status,
+                statusText: xhr.statusText,
+                text: () => Promise.resolve(xhr.responseText),
+                json: () => Promise.resolve(JSON.parse(xhr.responseText))
+            }
+
+            resolve(respuesta)
         }
 
-        resolve(respuesta)
-      }
+        xhr.onerror = () => {
+            reject(new Error('Error de red'))
+        }
 
-      xhr.onerror = () => {
-        reject(new Error('Error de red'))
-      }
-
-      xhr.send(config.body)
+        xhr.send(opciones.body || null)
     })
-  }
-
-  request.interceptors = {
-    request: {
-      use(fn) {
-        requestInterceptors.push(fn)
-      },
-    },
-    response: {
-      use(fn) {
-        responseInterceptors.push(fn)
-      },
-    },
-  }
-
-  return request
-})()
+}
