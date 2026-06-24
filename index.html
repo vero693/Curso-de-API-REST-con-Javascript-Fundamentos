@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Michis App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1>Michis App</h1>
+    <span id="error"></span>
+    <h2>Michis Aleatorios</h2>
+    <section id="randomMichis" class="random">
+        <article>
+            <img id="img1" width="150" src="" alt="Foto gatito aleatorio">
+            <button id="btn1">Guardar michi en favoritos</button>
+        </article> 
+        <article> 
+            <img id="img2" width="150" src="" alt="Foto gatito aleatorio">
+            <button id="btn2">Guardar michi en favoritos</button>
+        </article>
+        <article> 
+            <img id="img3" width="150" src="" alt="Foto gatito aleatorio">
+            <button id="btn3">Guardar michi en favoritos</button>
+        </article>
+        <article> 
+            <img id="img4" width="150" src="" alt="Foto gatito aleatorio">
+            <button id="btn4">Guardar michi en favoritos</button>
+        </article>
+        <article> 
+            <img id="img5" width="150" src="" alt="Foto gatito aleatorio">
+            <button id="btn5">Guardar michi en favoritos</button>
+        </article> 
+        <article>
+            <img id="img6" width="150" src="" alt="Foto gatito aleatorio">
+            <button id="btn6">Guardar michi en favoritos</button>
+        </article>
+    <button id="reload" class="btn-reload">Recargar</button>
+    </section>
+    <h2>Sube la foto de tu michi</h2>
+    <section id="uploadingMichi" class="upload">
+        <form id="uploadingForm" class="form">
+            <input id="file" name="file" type="file" onchange="showMiniature()">
+            <img id="preview" src="" alt="Vista previa" width="200" style="display: none;">
+            <button type="button" onclick="uploadingMichi()">Subir foto de michi</button>
+        </form>
+    </section>
+    <h2>Michis Favoritos</h2>
+    <section id="favoriteMichis" class="favorite">
+    </section>
+    <script src="https://cdn.jsdelivr.net/npm/axios@<x.x.x>/dist/axios.min.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
